@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PeaceLink | Conflict Prevention & Early Warning System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h1><i class="fas fa-peace"></i> PeaceLink</h1>
+        <nav>
+            <a data-nav="home" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+            <a data-nav="dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Reports</a>
+            <a data-nav="dialogue" class="nav-link"><i class="fas fa-comments"></i> Dialogue</a>
+            <a data-nav="learn" class="nav-link"><i class="fas fa-book"></i> Education</a>
+            <a data-nav="about" class="nav-link"><i class="fas fa-heart"></i> About</a>
+            <a data-nav="contact" class="nav-link"><i class="fas fa-phone"></i> support </a>
+            <a data-nav="contact" class="nav-link"><i class="fas fa-phone"></i> Story</a>
+
+        </nav>
+    </div>
+</header>
+
+<!-- HOME SECTION -->
+<div id="homeSection" class="active-section">
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Stop Conflict Before It Escalates</h2>
+            <p>PeaceLink is a digital platform which helps communities report conflict signs early, fight hate speech, and encourage dialogue. Join us in building peaceful communities across Kenya and beyond.</p>
+            <div class="buttons">
+                <button id="openReportModalBtnHome" class="report-btn-main"><i class="fas fa-exclamation-triangle"></i> Report Conflict</button>
+                <button id="viewReportsBtnHome" class="view-btn"><i class="fas fa-eye"></i> View Reports</button>
+            </div>
+        </div>
+        <div class="carousel-indicators"><span class="indicator active"></span><span class="indicator"></span><span class="indicator"></span></div>
+    </section>
+    <div class="peace-ticker"><div class="ticker-content"><i class="fas fa-dove"></i> Peace begins with a smile • Report early, save lives • Dialogue over violence • Together for peace • <i class="fas fa-hand-peace"></i> Hate speech is a crime • Be a peace ambassador • </div></div>
+</div>
+
+<!-- DASHBOARD SECTION -->
+<div id="dashboardSection" class="hidden-section">
+    <section class="dashboard-section">
+        <div class="dashboard-overlay"></div>
+        <div class="dashboard-content-wrapper">
+            <h2><i class="fas fa-chart-bar"></i> Conflict Reports Dashboard</h2>
+            <div class="dashboard-controls">
+                <div class="filter-bar"><label><i class="fas fa-filter"></i> Filter by Urgency:</label><select id="filterUrgency"><option value="All">All Reports</option><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option><option value="Critical">Critical</option></select></div>
+                <div class="stats-summary"><span class="stat-badge"><i class="fas fa-chart-line"></i> Total Reports: <span id="totalReports">0</span></span><button id="clearReportsBtn" class="clear-btn"><i class="fas fa-trash-alt"></i> Clear All</button></div>
+                <button id="floatingReportBtnDash" class="floating-report-btn"><i class="fas fa-plus"></i> New Report</button>
+            </div>
+            <div id="reportsContainer"><div class="loading-placeholder"><i class="fas fa-peace"></i> No reports yet.</div></div>
+        </div>
+        <div class="dashboard-carousel-indicators"><span class="dashboard-indicator active"></span><span class="dashboard-indicator"></span><span class="dashboard-indicator"></span><span class="dashboard-indicator"></span></div>
+    </section>
+</div>
+
+<!-- DIALOGUE SECTION -->
+<div id="dialogueSection" class="hidden-section">
+    <section class="dialogue-section">
+        <div class="dialogue-header"><div><i class="fas fa-comment-dots"></i> <strong>Peace Dialogue Simulator</strong> <span class="badge-peace">Conflict Resolution Tool</span></div><div class="participants-selector"><button data-participant="Community Elder" class="participant-btn active">👴🏿 Community Elder</button><button data-participant="Youth Leader" class="participant-btn">🧑🏿‍🦱 Youth Leader</button><button data-participant="Mediator" class="participant-btn">⚖️ Mediator</button><button data-participant="Local Chief" class="participant-btn">👨🏿‍💼 Local Chief</button></div></div>
+        <div class="chat-window" id="chatWindow"><div class="message message-left"><div class="speaker-name"><i class="fas fa-user-circle"></i> Community Elder:</div> Welcome to the Peace Dialogue. Let's address our differences with respect and understanding.</div><div class="message message-right"><div class="speaker-name"><i class="fas fa-user-circle"></i> Youth Leader:</div> We appreciate the opportunity. Our youth feel marginalized from community decisions.</div><div class="message message-left"><div class="speaker-name"><i class="fas fa-user-circle"></i> Mediator:</div> Thank you both. Let's establish ground rules: No interruptions, respect all views, focus on solutions.</div></div>
+        <div class="chat-input-area"><input type="text" id="messageInput" placeholder="Type your message as the selected participant..."><button id="sendMessageBtn"><i class="fas fa-paper-plane"></i> Send</button><button id="simulateInterventionBtn" class="simulate-btn"><i class="fas fa-magic"></i> Peace Suggestion</button><button id="resetDialogueBtn" class="reset-btn"><i class="fas fa-redo-alt"></i> Reset Dialogue</button></div>
+        <div class="dialogue-tip"><i class="fas fa-lightbulb"></i> Tip: Practice active listening and "I feel" statements to de-escalate tension.</div>
+    </section>
+</div>
+
+<!-- EDUCATION SECTION -->
+<div id="learnSection" class="hidden-section">
+    <section class="section"><h2><i class="fas fa-graduation-cap"></i> Peace Education & Prevention Tips</h2>
+    <div class="peace-expanded"><div class="peace-card"><i class="fas fa-hand-holding-heart"></i><h3>Active Listening</h3><p>Listen without interrupting, acknowledge emotions, reduces tension by 60%.</p></div><div class="peace-card"><i class="fas fa-balance-scale"></i><h3>Restorative Circles</h3><p>Community-led justice heals relationships.</p></div><div class="peace-card"><i class="fas fa-chalkboard-user"></i><h3>Early Warning Signs</h3><p>Name-calling, rumor spikes are predictors.</p></div><div class="peace-card"><i class="fas fa-globe"></i><h3>Digital Peacebuilding</h3><p>Counter hate speech with positive narratives.</p></div></div>
+    <div class="daily-affirmation"><i class="fas fa-heart"></i><p id="affirmationText">"Peace begins with a smile – Mother Teresa"</p><button id="newAffirmationBtn" class="affirmation-btn"><i class="fas fa-sync-alt"></i> New Affirmation</button></div>
+    </section>
+</div>
+
+<!-- ABOUT PAGE WITH CORE VALUES, MISSION, UNIQUE PEACE PLEDGE -->
+<div id="aboutSection" class="hidden-section">
+    <div class="about-section">
+        <div class="about-hero">
+            <h2><i class="fas fa-dove"></i> About PeaceLink</h2>
+            <p>Our foundation is built on the belief that every voice matters and every conflict can be transformed into an opportunity for peace.</p>
+        </div>
+        
+        <h3 style="text-align:center; margin:2rem 0 1rem;"><i class="fas fa-gem"></i> Our Core Values</h3>
+        <div class="values-grid">
+            <div class="value-card"><i class="fas fa-hand-peace"></i><h3>Non-Violence</h3><p>We promote dialogue over aggression and restorative justice over retaliation.</p></div>
+            <div class="value-card"><i class="fas fa-users"></i><h3>Inclusivity</h3><p>Every tribe, age, and gender is essential to sustainable peace.</p></div>
+            <div class="value-card"><i class="fas fa-chalkboard-user"></i><h3>Education</h3><p>Knowledge of early warning signs prevents escalation.</p></div>
+            <div class="value-card"><i class="fas fa-heart"></i><h3>Empathy</h3><p>Understanding the other side's pain is the first step to resolution.</p></div>
+        </div>
+        
+        <div class="mission-vision">
+            <div class="mission-card"><i class="fas fa-bullseye"></i><h3>Our Mission</h3><p>Empower communities across Kenya with real-time early warning tools, dialogue platforms, and peace education to prevent violence and foster sustainable harmony.</p></div>
+            <div class="vision-card"><i class="fas fa-eye"></i><h3>Our Vision</h3><p>A future where conflicts are resolved without bloodshed, where every Kenyan feels heard, and peace becomes a daily practice, not an emergency response.</p></div>
+        </div>
+        
+        <div class="about-stats">
+            <div class="stat-circle"><div class="number">70%</div><div>Reduction in violence with dialogue</div></div>
+            <div class="stat-circle"><div class="number">15K+</div><div>Community reporters trained</div></div>
+            <div class="stat-circle"><div class="number">34</div><div>Counties reached in Kenya</div></div>
+        </div>
+        
+        <div class="about-gallery">
+            <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community peace meeting">
+            <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Women peacebuilders">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Youth dialogue">
+        </div>
+        
+        <!-- UNIQUE FEATURE: Peace Pledge -->
+        <div class="peace-pledge-section">
+            <div class="pledge-container">
+                <i class="fas fa-hand-peace" style="font-size: 3rem; color: #e67e22;"></i>
+                <h3 style="margin: 0.5rem 0;">✋ Take the Peace Pledge</h3>
+                <div class="pledge-text">"I commit to spreading kindness, rejecting hate speech, and mediating conflicts in my community."</div>
+                <button id="pledgeNowBtn" class="pledge-btn"><i class="fas fa-pen-fancy"></i> I Take This Pledge</button>
+                <div class="pledge-counter"><i class="fas fa-users"></i> <span id="pledgeCount">0</span> Peace Champions</div>
+                <div id="pledgeListContainer" class="pledge-list"><em>Be the first to take the pledge...</em></div>
+            </div>
+        </div>
+        
+        <div style="text-align:center; margin-top:2rem;"><i class="fas fa-quote-left"></i> "Peace is not a dream, it's a collective action. Join us today."</div>
+    </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Peace & Unity | Share Your Story</title>
+    <!-- CSS file link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-container">
+
+
+
+
+
+
+        <!-- Story section exactly as described, but enhanced with interactive modal/drawer -->
+        <section class="story-section">
+            <h2>Story of Peace and Unity</h2>
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac" alt="Community Unity">
+                <div class="story-content">
+                    <h3>Together We Can Build Peace</h3>
+                    <p>
+                        In a small community, misunderstanding and hate speech once caused division among young people. Rumors spread quickly, and conflict began to grow between different groups.
+                    </p>
+                    <p>
+                        Community leaders decided to organize dialogue meeting where youth could speak openly and peacefully. They encourage respect, understanding and teamwork.
+                    </p>
+                    <p>
+                        Over time, the violence reduced, trust returned, and the community became united again. This story reminds us that peace begins when people choose communicates over conflict.
+                    </p>
+                    <!-- The button that triggers the story-sharing form -->
+                    <button id="readMoreBtn" class="read-more-btn">Read More Stories</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+    <!-- Overlay & Modal (hidden by default) where users fill details and share information -->
+    <div id="shareModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>✍️ Share Your Peace Story</h3>
+                <button id="closeModalBtn" class="close-modal-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-intro">Your voice matters. Fill in your details and share how you promote peace, unity, or positive change in your community.</p>
+                
+                <!-- Form for user details and story information -->
+                <form id="storyForm" class="story-form">
+                    <!-- Full name -->
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="e.g., Aisha Nkosi" required>
+                        <span class="error-msg" id="nameError"></span>
+                    </div>
+
+                    <!-- Email address (optional but helps with credibility) -->
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="your@example.com" required>
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+
+                    <!-- Location / Community -->
+                    <div class="form-group">
+                        <label for="location">Community / Region *</label>
+                        <input type="text" id="location" name="location" placeholder="e.g., Kigali, Rwanda" required>
+                        <span class="error-msg" id="locationError"></span>
+                    </div>
+
+
+
+
+                    <!-- Story / Peace message (share information) -->
+                    <div class="form-group">
+                        <label for="peaceStory">Your Story or Peace Initiative *</label>
+                        <textarea id="peaceStory" name="peaceStory" rows="4" placeholder="Describe how you experienced or built peace, overcame division, or united people..."></textarea>
+                        <span class="error-msg" id="storyError"></span>
+                    </div>
+                    <!-- Optional: type of contribution -->
+                    <div class="form-group">
+                        <label for="initiativeType">Type of Initiative (optional)</label>
+                        <select id="initiativeType" name="initiativeType">
+                            <option value="">-- Select category --</option>
+                            <option value="dialogue">Community Dialogue / Mediation</option>
+                            <option value="youth">Youth Engagement</option>
+                            <option value="education">Peace Education</option>
+                            <option value="art">Art, Music & Culture</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit button -->
+                    <div class="form-actions">
+                        <button type="submit" id="submitStoryBtn" class="submit-btn">🌟 Submit Your Story</button>
+                        <button type="button" id="cancelBtn" class="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+
+                <!-- Success message placeholder (hidden initially) -->
+                <div id="successMessage" class="success-message hidden">
+                    <span>✅ Thank you for sharing! Your story inspires peace and unity.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- separate javascript file reference -->
+    <script src="badru.js"></script>
+</body>
+</html>
+            
+        </div>
+    </div>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+<!-- CONTACT SECTION -->
+<div id="contactSection" class="hidden-section">
+    <section class="contact-section"><div class="contact-blue-bg"><h2><i class="fas fa-headset"></i> Contact & Emergency Support</h2><div class="contact-details"><p>If you feel unsafe, contact local authorities immediately. PeaceLink connects you to verified helplines.</p><div class="contact-grid"><div class="contact-card emergency"><i class="fas fa-shield-alt"></i><strong>Police Emergency</strong><span>999 / 112 (Kenya)</span></div><div class="contact-card"><i class="fas fa-handshake"></i><strong>Community Peace Office</strong><span>+254 768 636 232</span></div><div class="contact-card"><i class="fas fa-envelope"></i><strong>Email Support</strong><span>peacelink@conflictprevention.org</span></div><div class="contact-card"><i class="fas fa-globe"></i><strong>National Peace Council</strong><span>Toll-free 0800 720 333</span></div></div></div></div></section>
+</div>
+
+<footer><div class="footer-content"><div class="footer-info"><p><i class="fas fa-copyright"></i> 2026 PeaceLink | Built for Kijiji Connect Hackathon</p><p>Early warning saves lives. Together for peace. <i class="fas fa-heart"></i> #UnityInDiversity</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div><div class="footer-map"><h4><i class="fas fa-map-marker-alt"></i> Our Location</h4><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=36.817%2C-1.286%2C36.857%2C-1.266&layer=mapnik&marker=-1.276%2C36.837" allowfullscreen></iframe></div></div></footer>
+
+<div class="fab-notification" id="fabBtn"><i class="fas fa-bell"></i></div>
+
+<!-- Report Modal -->
+<div id="reportModal" class="modal"><div class="modal-content"><div class="modal-header"><h2><i class="fas fa-flag-checkered"></i> Report a Conflict Warning</h2><span class="close-modal">&times;</span></div><form id="reportForm"><label><i class="fas fa-user"></i> Full Name <span class="required">*</span></label><input type="text" id="name" required><label><i class="fas fa-phone"></i> Phone <span class="required">*</span></label><input type="tel" id="phone" required><label><i class="fas fa-map-marker-alt"></i> Location</label><input type="text" id="location" required><label>Conflict Type</label><select id="type" required><option value="">--Select--</option><option value="Hate Speech">Hate Speech</option><option value="Land Dispute">Land Dispute</option><option value="Political Tension">Political Tension</option><option value="Religious Conflict">Religious Conflict</option><option value="Resource Conflict">Resource Conflict</option><option value="Domestic Violence">Domestic Violence</option><option value="Other">Other</option></select><label>Description</label><textarea id="description" rows="3" required></textarea><label>Urgency</label><select id="urgency" required><option value="Low">Low – Needs monitoring</option><option value="Medium">Medium – Rising tension</option><option value="High">High – Imminent danger</option><option value="Critical">Critical – Emergency!</option></select><button type="submit" class="submit-report-btn">Submit</button></form><p id="modalMessage"></p></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+                    
